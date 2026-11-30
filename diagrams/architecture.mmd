@@ -1,0 +1,32 @@
+flowchart TD
+    U([User post via app.py]) --> G1{Input guardrail<br/>empty, no content, or over 500 chars?}
+    G1 -- yes --> REJ[[label: rejected]]
+    G1 -- no --> G2{Safety check<br/>self-harm phrases?}
+    G2 -- yes --> HOLD[[label: needs_review<br/>+ 988 resource message]]
+    G2 -- no --> R[Retriever]
+
+    KB[(data/knowledge_base.json<br/>45 labeled posts)] --> R
+    GL[(data/glossary.json<br/>slang, emoji, sarcasm cues)] --> R
+    R -- top-k similar posts<br/>+ glossary hits --> GEN{Generator}
+
+    GEN -- API key set --> CL[ClaudeGenerator<br/>grounded prompt + JSON schema]
+    GEN -- no key --> EV[EvidenceGenerator<br/>weighs neighbors, glossary,<br/>sarcasm cues, original rules]
+    CL -- API error / refusal / bad JSON --> EV
+    MA[mood_analyzer.py<br/>original rule-based model] --> EV
+
+    CL --> V[Output validator<br/>label in set, confidence 0-1,<br/>drop evidence never retrieved]
+    EV --> V
+    V --> T{confidence below 0.45?}
+    T -- yes --> REV[[label: needs_review<br/>suggested label kept]]
+    T -- no --> OUT[[mood label + confidence<br/>+ rationale + cited evidence]]
+
+    REJ --> LOG[(logs/decisions.jsonl<br/>logs/moodrag.log)]
+    HOLD --> LOG
+    REV --> LOG
+    OUT --> LOG
+
+    REV -. human reviews .-> H([Person])
+    HOLD -. human reviews .-> H
+    ES[(data/eval_set.json<br/>held-out cases)] --> EVAL[evaluate.py<br/>baseline vs MoodRAG]
+    EVAL -. runs .-> U
+    TESTS[tests/ pytest<br/>fake generators, no network] -. checks .-> V
