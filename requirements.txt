@@ -1,3 +1,8 @@
+# Core app: standard library only (python app.py works with nothing installed).
+# Optional: use Claude as the generator (set ANTHROPIC_API_KEY first).
+anthropic>=1.0
+# Tests
+pytest>=8
+# Original Module 3 ML experiments (ml_experiments.py)
 scikit-learn
 matplotlib
-ipykernel
