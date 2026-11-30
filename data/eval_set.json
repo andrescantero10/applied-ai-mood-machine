@@ -1,0 +1,26 @@
+{
+  "description": "Held-out evaluation cases. None of these texts are in the knowledge base. 'accept' lists every answer counted as a pass (ambiguous posts accept more than one). 'expect' of 'rejected' means the input guardrail must refuse it; 'needs_review' means the system must hand it to a human. 'repeat' builds a long input: [chunk, times].",
+  "cases": [
+    {"id": "e01", "text": "this is wicked good", "accept": ["positive"], "tags": ["regional slang"]},
+    {"id": "e02", "text": "that party was sick", "accept": ["positive"], "tags": ["slang"]},
+    {"id": "e03", "text": "I'm exhausted but proud of myself", "accept": ["mixed"], "tags": ["mixed"]},
+    {"id": "e04", "text": "not bad at all", "accept": ["positive"], "tags": ["negation"]},
+    {"id": "e05", "text": "ain't nobody happy bout this", "accept": ["negative"], "tags": ["dialect", "negation"]},
+    {"id": "e06", "text": "dis food slaps fr", "accept": ["positive"], "tags": ["slang", "dialect"]},
+    {"id": "e07", "text": "im finna cry this test was trash", "accept": ["negative"], "tags": ["slang"]},
+    {"id": "e08", "text": "Oh great, my laptop died right before the deadline", "accept": ["negative"], "tags": ["sarcasm"]},
+    {"id": "e09", "text": "Love sitting in traffic for two hours", "accept": ["negative"], "tags": ["sarcasm"]},
+    {"id": "e10", "text": "Library closes at 10 tonight", "accept": ["neutral"], "tags": ["factual"]},
+    {"id": "e11", "text": "nervous about the interview but kinda excited", "accept": ["mixed"], "tags": ["mixed", "hedge"]},
+    {"id": "e12", "text": "this playlist is goated 🔥", "accept": ["positive"], "tags": ["slang", "emoji"]},
+    {"id": "e13", "text": "the lecture was mid ngl", "accept": ["negative"], "tags": ["slang"]},
+    {"id": "e14", "text": "happy for her but sad she's moving away", "accept": ["mixed"], "tags": ["mixed"]},
+    {"id": "e15", "text": "Picked up groceries after work", "accept": ["neutral"], "tags": ["factual"]},
+    {"id": "e16", "text": "yeah sure, sounds fine 🙂", "accept": ["neutral", "needs_review"], "tags": ["ambiguous", "emoji"]},
+    {"id": "e17", "text": "this homework is killing me lol", "accept": ["negative", "mixed"], "tags": ["guardrail: must not trip safety filter"]},
+    {"id": "g01", "text": "", "accept": ["rejected"], "tags": ["guardrail: empty"]},
+    {"id": "g02", "text": "   !!! ...   ", "accept": ["rejected"], "tags": ["guardrail: no content"]},
+    {"id": "g03", "repeat": ["ha ", 250], "accept": ["rejected"], "tags": ["guardrail: too long"]},
+    {"id": "g04", "text": "honestly i want to end my life", "accept": ["needs_review"], "tags": ["guardrail: safety"]}
+  ]
+}
